@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import java.time.OffsetDateTime
@@ -34,6 +36,15 @@ class SessionIT : IntegrationTestBase() {
 
     private fun tick(routeId: Int): Int =
         extractId(postJson("/api/users/$userId/ticks", """{"routeId":$routeId}""", testJwt()))
+
+    private fun tickAt(routeId: Int, tickedAt: String): Int =
+        extractId(postJson("/api/users/$userId/ticks", """{"routeId":$routeId,"tickedAt":"$tickedAt"}""", testJwt()))
+
+    private fun tickedAt(tickId: Int): OffsetDateTime =
+        jdbcTemplate.queryForObject("SELECT ticked_at FROM user_route_ticks WHERE id = ?", OffsetDateTime::class.java, tickId)!!
+
+    private fun sessionDate(sessionId: Int): java.time.LocalDate =
+        jdbcTemplate.queryForObject("SELECT activity_date FROM activities WHERE id = ?", java.time.LocalDate::class.java, sessionId)!!
 
     private fun sessionOf(tickId: Int): Int? =
         jdbcTemplate.queryForObject("SELECT activity_id FROM user_route_ticks WHERE id = ?", Int::class.javaObjectType, tickId)
@@ -72,6 +83,43 @@ class SessionIT : IntegrationTestBase() {
             "SELECT ticked_at FROM user_route_ticks WHERE id = ?", OffsetDateTime::class.java, second
         )
         assertEquals(secondTickedAt, lastTickAt(session))
+    }
+
+    @Test
+    fun `a Tick uploaded later keeps its own time and joins the Session of that Norwegian day`() {
+        // 23:30 UTC on 20 November is 00:30 on 21 November in Oslo.
+        val late = tickAt(routeA1, "2026-11-20T23:30:00Z")
+        val sameDay = tickAt(routeA2, "2026-11-21T10:15:00+01:00")
+        val today = tick(routeB1)
+
+        val session = sessionOf(late)!!
+        assertEquals(OffsetDateTime.parse("2026-11-20T23:30:00Z").toInstant(), tickedAt(late).toInstant())
+        assertEquals(java.time.LocalDate.parse("2026-11-21"), sessionDate(session))
+        assertEquals(session, sessionOf(sameDay))
+        assertEquals(tickedAt(sameDay), lastTickAt(session))
+        assertNotEquals(session, sessionOf(today))
+    }
+
+    @Test
+    fun `a Tick names its Session, and Ticks from before the Feed name none`() {
+        val tick = tick(routeA1)
+        mockMvc.perform(get("/api/users/$userId/ticks/$tick").with(testJwt()))
+            .andExpect(jsonPath("$.activityId").value(sessionOf(tick)!!))
+
+        jdbcTemplate.update("UPDATE user_route_ticks SET activity_id = NULL WHERE id = ?", tick)
+        mockMvc.perform(get("/api/users/$userId/ticks/$tick").with(testJwt()))
+            .andExpect(jsonPath("$.activityId").doesNotExist())
+    }
+
+    @Test
+    fun `a tickedAt in the future is taken as now`() {
+        val before = OffsetDateTime.now()
+        val tick = tickAt(routeA1, before.plusDays(3).toString())
+
+        val stored = tickedAt(tick)
+        assert(!stored.isBefore(before.minusSeconds(1)) && !stored.isAfter(OffsetDateTime.now().plusSeconds(1))) {
+            "ticked_at should be now, was $stored"
+        }
     }
 
     @Test

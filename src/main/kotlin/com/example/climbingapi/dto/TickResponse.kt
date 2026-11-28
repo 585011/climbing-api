@@ -11,5 +11,7 @@ data class TickResponse(
     val rating: Int?,
     val personalNote: String?,
     /** Gym ticks only: short-lived presigned URL of the tick's photo, or null. */
-    val photoUrl: String?
+    val photoUrl: String?,
+    /** The Session the Tick belongs to, or null for Ticks from before the Feed. */
+    val activityId: Int? = null
 )

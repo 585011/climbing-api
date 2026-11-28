@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
+import java.time.OffsetDateTime
 
 /** Exactly one of [routeId] (tick an existing route) or [newRoute] (create a gym route and tick it). */
 data class CreateTickRequest(
@@ -27,5 +28,11 @@ data class CreateTickRequest(
     val personalNote: String?,
 
     @field:Valid
-    val newRoute: NewGymRouteRequest? = null
+    val newRoute: NewGymRouteRequest? = null,
+
+    /**
+     * When the climber ticked it, for clients that log offline and upload later. Defaults to now; a time in the
+     * future is taken as now. It also decides which Session (Norwegian calendar day) the Tick joins.
+     */
+    val tickedAt: OffsetDateTime? = null
 )

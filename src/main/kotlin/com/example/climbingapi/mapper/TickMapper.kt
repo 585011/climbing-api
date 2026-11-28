@@ -19,7 +19,8 @@ class TickMapper(
             style = tick.style,
             rating = tick.rating,
             personalNote = tick.personalNote,
-            photoUrl = tick.photoKey?.let { storageService.presignGet(it) }
+            photoUrl = tick.photoKey?.let { storageService.presignGet(it) },
+            activityId = tick.activityId
         )
     }
 }
