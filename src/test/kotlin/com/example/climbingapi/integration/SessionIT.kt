@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import java.time.OffsetDateTime
@@ -96,6 +98,17 @@ class SessionIT : IntegrationTestBase() {
         assertEquals(session, sessionOf(sameDay))
         assertEquals(tickedAt(sameDay), lastTickAt(session))
         assertNotEquals(session, sessionOf(today))
+    }
+
+    @Test
+    fun `a Tick names its Session, and Ticks from before the Feed name none`() {
+        val tick = tick(routeA1)
+        mockMvc.perform(get("/api/users/$userId/ticks/$tick").with(testJwt()))
+            .andExpect(jsonPath("$.activityId").value(sessionOf(tick)!!))
+
+        jdbcTemplate.update("UPDATE user_route_ticks SET activity_id = NULL WHERE id = ?", tick)
+        mockMvc.perform(get("/api/users/$userId/ticks/$tick").with(testJwt()))
+            .andExpect(jsonPath("$.activityId").doesNotExist())
     }
 
     @Test

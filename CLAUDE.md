@@ -230,7 +230,7 @@ the next morning still joins the day it was climbed. A new Session snapshots `us
 later Ticks only bump `last_tick_at`. Deleting a Tick deletes its Session if empty, else recomputes `last_tick_at`
 (`ActivityRepository.deleteOrRefreshSessions`). Route and wall deletes cascade Ticks in the DB, so `RouteService.delete`
 and `WallService.delete` collect the affected Session ids first and run the same clean-up afterwards.
-Ticks from before the Feed have `activity_id = NULL`.
+Ticks from before the Feed have `activity_id = NULL`. `TickResponse.activityId` names the Tick's Session, so a client can open it from its own logbook.
 
 **Visibility rule** (ADR-0002): a Session is visible if you own it, or you follow its climber and both their `share_activity`
 and the Session's `shared` are true. It is written once, as `visibleToViewer` in `ActivityRepository`, and used by the Feed and
