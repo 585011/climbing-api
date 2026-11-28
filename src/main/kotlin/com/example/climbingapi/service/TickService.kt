@@ -64,7 +64,7 @@ class TickService(
             id = null,
             userId = userId,
             routeId = routeId,
-            tickedAt = null,
+            tickedAt = request.tickedAt?.let { minOf(it, OffsetDateTime.now()) },
             style = request.style?.lowercase(Locale.ROOT),
             rating = request.rating,
             personalNote = request.personalNote

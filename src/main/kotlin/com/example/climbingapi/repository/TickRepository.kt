@@ -65,13 +65,13 @@ class TickRepository(
 
     fun create(tick: UserRoute): UserRoute {
         val sql = """
-            INSERT INTO user_route_ticks (user_id, route_id, style, rating, personal_note)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO user_route_ticks (user_id, route_id, ticked_at, style, rating, personal_note)
+            VALUES (?, ?, COALESCE(CAST(? AS TIMESTAMPTZ), CURRENT_TIMESTAMP), ?, ?, ?)
             RETURNING id, user_id, route_id, ticked_at, style, rating, personal_note, photo_key, activity_id
         """.trimIndent()
         return jdbcTemplate.query(
             sql, tickRowMapper,
-            tick.userId, tick.routeId, tick.style, tick.rating, tick.personalNote
+            tick.userId, tick.routeId, tick.tickedAt, tick.style, tick.rating, tick.personalNote
         ).firstOrNull() ?: error("INSERT RETURNING returned no row")
     }
 

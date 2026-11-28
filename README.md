@@ -182,7 +182,7 @@ Images are stored in Cloudflare R2, not Postgres. Rows hold only the R2 object k
 | PUT | `/api/users/{id}` | Full replace (owner only) | 200 / 403 / 404 |
 | DELETE | `/api/users/{id}` | Delete user (owner only) | 204 / 403 / 404 |
 | GET | `/api/users/{userId}/ticks` | List own ticks (`?page=0&size=20`, `?areaType=crag\|gym`) | 200 / 403 / 404 |
-| POST | `/api/users/{userId}/ticks` | Tick a route. Exactly one of `routeId` or `newRoute {wallId, grade, style, holdColor?, name?, gradeBand?}` (gym walls only) | 201 / 400 / 403 / 404 / 409 |
+| POST | `/api/users/{userId}/ticks` | Tick a route. Exactly one of `routeId` or `newRoute {wallId, grade, style, holdColor?, name?, gradeBand?}` (gym walls only), plus an optional `tickedAt` (default now) | 201 / 400 / 403 / 404 / 409 |
 | GET | `/api/users/{userId}/ticks/{tickId}` | Get own tick | 200 / 403 / 404 |
 | PUT | `/api/users/{userId}/ticks/{tickId}` | Update style/rating/personalNote | 200 / 403 / 404 |
 | PUT | `/api/users/{userId}/ticks/{tickId}/photo` | Add/replace photo (multipart `image`; gym ticks only) | 200 / 400 / 403 / 404 |

@@ -169,12 +169,31 @@ class FeedControllerIT : IntegrationTestBase() {
             .andExpect(jsonPath("$.ticks[*].route.id").value(contains(gymRoutes[0], gymRoutes[1])))
             .andExpect(jsonPath("$.ticks[0].style").value("flash"))
             .andExpect(jsonPath("$.ticks[0].rating").value(4))
-            .andExpect(jsonPath("$.ticks[0].photoUrl").value("https://fake-r2.local/ticks/p.jpg?signed=true"))
+            .andExpect(jsonPath("$.ticks[0].photoUrl").doesNotExist())
             .andExpect(jsonPath("$.ticks[0].route.name").value("Gym 0"))
             .andExpect(jsonPath("$.ticks[0].route.grade").value("6a"))
             .andExpect(jsonPath("$.ticks[0].route.wallName").value("Buldring"))
             .andExpect(jsonPath("$.ticks[0].route.retired").value(false))
             .andExpect(jsonPath("$.ticks[1].photoUrl").doesNotExist())
+    }
+
+    @Test
+    fun `tick photos show only to the Session's own climber`() {
+        follow(alice, bobId)
+        val session = tick(bobId, bob, gymRoutes[0])
+        jdbcTemplate.update("UPDATE user_route_ticks SET photo_key = 'ticks/p.jpg' WHERE route_id = ?", gymRoutes[0])
+        val signed = "https://fake-r2.local/ticks/p.jpg?signed=true"
+
+        mockMvc.perform(get("/api/activities/$session").with(bob))
+            .andExpect(jsonPath("$.ticks[0].photoUrl").value(signed))
+        mockMvc.perform(get("/api/feed").with(bob))
+            .andExpect(jsonPath("$.data[0].ticks[0].photoUrl").value(signed))
+        mockMvc.perform(get("/api/activities/$session").with(alice))
+            .andExpect(jsonPath("$.ticks[0].photoUrl").doesNotExist())
+        mockMvc.perform(get("/api/feed").with(alice))
+            .andExpect(jsonPath("$.data[0].ticks[0].photoUrl").doesNotExist())
+        mockMvc.perform(get("/api/feed").with(alice))
+            .andExpect(content().string(not(containsString("ticks/p.jpg"))))
     }
 
     @Test

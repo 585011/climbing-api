@@ -30,6 +30,7 @@ data class SessionTickResponse(
     val tickedAt: OffsetDateTime,
     val style: String?,
     val rating: Int?,
+    /** Only for the Session's own climber: tick photos are private. */
     val photoUrl: String?,
     val route: SessionRouteResponse
 )

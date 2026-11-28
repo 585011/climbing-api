@@ -23,12 +23,12 @@ class ActivityService(
         val effectiveSize = size.coerceIn(1, 100)
         val sessions = activityRepository.findFeed(viewerId, page, effectiveSize)
         val total = activityRepository.countFeed(viewerId)
-        return PagedResponse(withTicks(sessions), page, effectiveSize, total)
+        return PagedResponse(withTicks(sessions, viewerId), page, effectiveSize, total)
     }
 
     fun getById(viewerAuth0Id: String, id: Int): Session {
-        val session = requireVisible(id, requireViewer(viewerAuth0Id).id!!)
-        return withTicks(listOf(session)).single()
+        val viewerId = requireViewer(viewerAuth0Id).id!!
+        return withTicks(listOf(requireVisible(id, viewerId)), viewerId).single()
     }
 
     /** Owner only. Allowed while the account Sharing setting is off; it then takes effect once that is turned on. */
@@ -38,7 +38,7 @@ class ActivityService(
         val session = requireVisible(id, viewerId)
         if (session.userId != viewerId) throw ForbiddenException("Only the climber can share or hide their Session")
         activityRepository.updateShared(id, shared)
-        return withTicks(listOf(session.copy(shared = shared))).single()
+        return withTicks(listOf(session.copy(shared = shared)), viewerId).single()
     }
 
     /** Idempotent. Only on Sessions visible to the giver, and never on your own. */
@@ -71,9 +71,13 @@ class ActivityService(
     fun requireVisible(id: Int, viewerId: Int): Session =
         activityRepository.findVisibleSession(id, viewerId) ?: throw NotFoundException("Session not found: $id")
 
-    private fun withTicks(sessions: List<Session>): List<Session> {
+    /** Tick photos are private to their climber, so other viewers get the Ticks without them. */
+    private fun withTicks(sessions: List<Session>, viewerId: Int): List<Session> {
         val ticksBySession = activityRepository.findTicksBySessionIds(sessions.map { it.id }).groupBy { it.sessionId }
-        return sessions.map { it.copy(ticks = ticksBySession[it.id].orEmpty()) }
+        return sessions.map { session ->
+            val ticks = ticksBySession[session.id].orEmpty()
+            session.copy(ticks = if (session.userId == viewerId) ticks else ticks.map { it.copy(photoKey = null) })
+        }
     }
 
     private fun requireViewer(auth0Id: String): User =

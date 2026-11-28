@@ -129,7 +129,7 @@ Kotlin + Spring Boot 3.5 REST API backed by **PostgreSQL 16**. Uses **Spring Dat
 | PUT | `/api/users/{id}` | Full replace; 403 if not owner; 404 if not found |
 | DELETE | `/api/users/{id}` | 204; 403 if not owner; 404 if not found |
 | GET | `/api/users/{userId}/ticks` | List user's ticked routes; supports `?page=0&size=20` and `?areaType=crag\|gym`; 403 if not owner; 404 if user not found |
-| POST | `/api/users/{userId}/ticks` | Returns 201; 403 if not owner; validates user + route exist. Body takes exactly one of `routeId` or `newRoute {wallId, grade, style, holdColor?, name?, gradeBand?}` (gym walls only, 400 otherwise) |
+| POST | `/api/users/{userId}/ticks` | Returns 201; 403 if not owner; validates user + route exist. Body takes exactly one of `routeId` or `newRoute {wallId, grade, style, holdColor?, name?, gradeBand?}` (gym walls only, 400 otherwise), and an optional `tickedAt` (default now; a future time is taken as now) for ticks logged offline |
 | GET | `/api/users/{userId}/ticks/{tickId}` | 403 if not owner; 404 if user or tick not found |
 | PUT | `/api/users/{userId}/ticks/{tickId}` | Update style/rating/personalNote; 403 if not owner |
 | PUT | `/api/users/{userId}/ticks/{tickId}/photo` | Add/replace the tick's photo; `multipart/form-data` with an `image` file (JPEG/PNG/WebP, max 5 MB); gym ticks only (400 otherwise); 403 if not owner |
@@ -225,7 +225,8 @@ Public profiles (#77), Follows (#78, `FollowController`/`FollowService`), Sessio
 (#80, `ActivityController`/`ActivityService`), Kudos (#81) and Block (#82) are built.
 
 `TickService.create` upserts the Tick's Session (`ActivityRepository.upsertSession`): same user, the route's area, and the
-`ticked_at` day in `Europe/Oslo` (`TickService.sessionDate`). A new Session snapshots `users.share_activity` into `shared`;
+`ticked_at` day in `Europe/Oslo` (`TickService.sessionDate`). Clients that log offline send `tickedAt`, so a Tick uploaded
+the next morning still joins the day it was climbed. A new Session snapshots `users.share_activity` into `shared`;
 later Ticks only bump `last_tick_at`. Deleting a Tick deletes its Session if empty, else recomputes `last_tick_at`
 (`ActivityRepository.deleteOrRefreshSessions`). Route and wall deletes cascade Ticks in the DB, so `RouteService.delete`
 and `WallService.delete` collect the affected Session ids first and run the same clean-up afterwards.
@@ -233,7 +234,8 @@ Ticks from before the Feed have `activity_id = NULL`.
 
 **Visibility rule** (ADR-0002): a Session is visible if you own it, or you follow its climber and both their `share_activity`
 and the Session's `shared` are true. It is written once, as `visibleToViewer` in `ActivityRepository`, and used by the Feed and
-by `ActivityService.requireVisible`. Anything not visible is a 404, never a 403. `SessionResponse` must never carry a Personal Note.
+by `ActivityService.requireVisible`. Anything not visible is a 404, never a 403. `SessionResponse` must never carry a Personal Note,
+and tick photos are private: `ActivityService.withTicks` drops `photoUrl` unless the viewer owns the Session.
 Kudos endpoints use the same rule; `kudosCount` and `hasGivenKudos` are subqueries in the Session select, so the Feed stays one query.
 Hiding a Session keeps its Kudos; deleting a Session (its last Tick) deletes them by cascade.
 
