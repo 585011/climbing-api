@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Sharing: per-Session snapshot plus an account-wide master switch
