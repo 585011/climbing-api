@@ -24,6 +24,10 @@ _Avoid_: Deleted route, removed route, archived route
 A colour range some gyms grade by instead of exact grades (e.g. Yellow = 5+ to 6). A Route with a band still has an exact grade.
 _Avoid_: Colour grade, grade colour
 
+**Photo Submission**:
+A picture of a crag Wall that a climber sends in for an admin to approve. Once approved it becomes the Wall's picture, credited to the climber; until then only the climber and admins see it.
+_Avoid_: Upload, suggestion, user photo (a Tick's photo is something else)
+
 ## Climbing activity
 
 **Tick**:

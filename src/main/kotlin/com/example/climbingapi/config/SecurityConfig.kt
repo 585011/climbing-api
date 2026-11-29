@@ -55,6 +55,11 @@ class SecurityConfig(
                 it.requestMatchers(HttpMethod.GET, "/health").permitAll()
                 // Gym routes rotate weekly, so any user may retire one; RouteService enforces the gym-only rule
                 it.requestMatchers(HttpMethod.PUT, "/api/routes/*/retired").authenticated()
+                // Any climber may send in a photo of a crag wall; only admins see the queue and review it
+                it.requestMatchers(HttpMethod.POST, "/api/walls/*/photo-submissions").authenticated()
+                it.requestMatchers(HttpMethod.GET, "/api/photo-submissions").hasRole("admin")
+                it.requestMatchers(HttpMethod.POST, "/api/photo-submissions/*/approve", "/api/photo-submissions/*/reject")
+                    .hasRole("admin")
                 it.requestMatchers(HttpMethod.POST, "/api/climbing-areas/**", "/api/walls/**", "/api/routes/**").hasRole("admin")
                 it.requestMatchers(HttpMethod.PUT, "/api/climbing-areas/**", "/api/walls/**", "/api/routes/**").hasRole("admin")
                 it.requestMatchers(HttpMethod.DELETE, "/api/climbing-areas/**", "/api/walls/**", "/api/routes/**").hasRole("admin")

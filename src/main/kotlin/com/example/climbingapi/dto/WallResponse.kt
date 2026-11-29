@@ -13,5 +13,7 @@ data class WallResponse(
     val approachInfo: String?,
     val imageUrl: String?,
     val thumbnailUrl: String?,
+    /** Who took the picture (an approved Photo Submission); null for an admin's own upload or no picture. */
+    val imageCredit: String?,
     val createdAt: OffsetDateTime
 )

@@ -65,6 +65,11 @@ class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_GATEWAY, "STORAGE_ERROR", "Image storage is unavailable.", request)
     }
 
+    @ExceptionHandler(ConflictException::class)
+    fun handleStateConflict(exception: ConflictException, request: HttpServletRequest): ResponseEntity<ErrorResponse> {
+        return buildResponse(HttpStatus.CONFLICT, "CONFLICT", exception.message ?: "Conflict", request)
+    }
+
     @ExceptionHandler(DataIntegrityViolationException::class)
     fun handleConflict(exception: DataIntegrityViolationException, request: HttpServletRequest): ResponseEntity<ErrorResponse> {
         return buildResponse(HttpStatus.CONFLICT, "CONFLICT", "Database constraint violation.", request)
