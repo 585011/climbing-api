@@ -89,12 +89,27 @@ class WallService(
         }
     }
 
+    /** An admin's own upload: replaces the picture and clears any credit. */
     @Transactional
     fun replaceImage(id: Int, image: MultipartFile): Wall {
         val existing = getById(id)
-        val stored = uploadImage(image)
+        return replaceImage(existing, uploadImage(image), credit = null)
+    }
+
+    /**
+     * Makes an approved Photo Submission the wall's picture, credited to the climber who took it.
+     * The bytes are the submission's re-encoded JPEG, so they carry no EXIF.
+     */
+    @Transactional
+    fun replaceImageFromSubmission(id: Int, jpeg: ByteArray, credit: String?): Wall {
+        val existing = getById(id)
+        return replaceImage(existing, storeImage(jpeg, "image/jpeg"), credit)
+    }
+
+    private fun replaceImage(existing: Wall, stored: StoredImage, credit: String?): Wall {
+        val id = existing.id!!
         val updated = try {
-            wallRepository.updateImageKeys(id, stored.originalKey, stored.optimizedKey, stored.thumbnailKey)
+            wallRepository.updateImageKeys(id, stored.originalKey, stored.optimizedKey, stored.thumbnailKey, credit)
                 ?: throw NotFoundException("Wall not found: $id")
         } catch (e: Exception) {
             deleteAll(stored)
@@ -127,7 +142,7 @@ class WallService(
                 val variants = imageVariantService.generate(bytes, contentTypeForKey(originalKey))
                 optimizedKey = storageService.upload(variants.optimized, variants.contentType)
                 val thumbnailKey = storageService.upload(variants.thumbnail, variants.contentType)
-                wallRepository.updateImageKeys(wall.id!!, originalKey, optimizedKey, thumbnailKey)
+                wallRepository.updateImageKeys(wall.id!!, originalKey, optimizedKey, thumbnailKey, wall.imageCredit)
                 processed++
             } catch (e: Exception) {
                 optimizedKey?.let { storageService.delete(it) }
@@ -157,10 +172,14 @@ class WallService(
         if (image.size > MAX_IMAGE_BYTES) {
             throw PayloadTooLargeException("Image exceeds the maximum size of 20 MB.")
         }
-        val variants = imageVariantService.generate(image.bytes, contentType)
+        return storeImage(image.bytes, contentType)
+    }
+
+    private fun storeImage(bytes: ByteArray, contentType: String): StoredImage {
+        val variants = imageVariantService.generate(bytes, contentType)
         val uploaded = mutableListOf<String>()
         try {
-            val originalKey = storageService.upload(image.bytes, contentType).also { uploaded += it }
+            val originalKey = storageService.upload(bytes, contentType).also { uploaded += it }
             val optimizedKey = storageService.upload(variants.optimized, variants.contentType).also { uploaded += it }
             val thumbnailKey = storageService.upload(variants.thumbnail, variants.contentType).also { uploaded += it }
             return StoredImage(originalKey, optimizedKey, thumbnailKey)

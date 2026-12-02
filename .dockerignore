@@ -15,3 +15,5 @@ docker-compose.yml
 README*
 HELP.md
 CLAUDE.md
+GEMINI.md
+.agents/

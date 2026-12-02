@@ -21,6 +21,7 @@ class WallMapper(
             approachInfo = wall.approachInfo,
             imageUrl = (wall.optimizedKey ?: wall.imageKey)?.let { storageService.presignGet(it) },
             thumbnailUrl = (wall.thumbnailKey ?: wall.imageKey)?.let { storageService.presignGet(it) },
+            imageCredit = wall.imageCredit?.takeIf { wall.imageKey != null || wall.optimizedKey != null },
             createdAt = wall.createdAt!!
         )
     }

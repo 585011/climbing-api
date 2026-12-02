@@ -14,5 +14,6 @@ data class Wall(
     val imageKey: String?,
     val createdAt: OffsetDateTime?,
     val optimizedKey: String? = null,
-    val thumbnailKey: String? = null
+    val thumbnailKey: String? = null,
+    val imageCredit: String? = null
 )

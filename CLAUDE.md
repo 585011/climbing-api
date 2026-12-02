@@ -110,6 +110,12 @@ Kotlin + Spring Boot 3.5 REST API backed by **PostgreSQL 16**. Uses **Spring Dat
 | POST | `/api/walls/backfill-images` | Admin only; generates missing optimized/thumbnail variants for existing wall images |
 | DELETE | `/api/walls/{id}` | 204 (admin only); 404 if not found |
 | DELETE | `/api/walls/{id}/image` | Admin only; clears the wall's image (all three keys) and deletes the objects; returns the wall; 404 if wall not found |
+| POST | `/api/walls/{wallId}/photo-submissions` | Any signed-in climber; `multipart/form-data` with an `image` file (JPEG/PNG, max 5 MB) and `rightsConfirmed=true`; crag walls only (400 otherwise); 201 with the pending submission; 409 if the climber already has one waiting for this wall, or 10 in all |
+| GET | `/api/photo-submissions/mine` | The caller's own submissions, newest first (max 50) |
+| DELETE | `/api/photo-submissions/{id}` | 204; the climber withdraws their own pending submission and its object is deleted; 404 if not theirs; 409 if already reviewed |
+| GET | `/api/photo-submissions` | Admin only; pending submissions, oldest first; `?page=0&size=20` (max 100) |
+| POST | `/api/photo-submissions/{id}/approve` | Admin only; the photo becomes the wall's picture (replacing any) with `imageCredit` = the climber's display name; returns the wall; 409 if already reviewed |
+| POST | `/api/photo-submissions/{id}/reject` | Admin only; deletes the photo object; returns the submission; 409 if already reviewed |
 | GET | `/api/routes` | List all routes; supports `?page=0&size=20` (max 100); retired routes hidden unless `?includeRetired=true` |
 | GET | `/api/routes/{id}` | 404 if not found |
 | POST | `/api/routes` | Returns 201; validates wall exists |
@@ -192,6 +198,7 @@ Flyway migrations live in `src/main/resources/db/migration/`. New migrations mus
 | `V11__sessions_and_sharing.sql` | `users.share_activity` (false for existing rows, default true); `activities` table (Sessions); `user_route_ticks.activity_id` (no backfill) |
 | `V12__kudos.sql` | `kudos (activity_id, user_id, created_at)`; PK on the pair, CASCADE from `activities` and `users` |
 | `V13__follow_blocks.sql` | `follows.status` (`active`\|`blocked`, default `active`); a Block is a row from the blocked climber to the blocker with `status = 'blocked'` |
+| `V14__wall_photo_submissions.sql` | `wall_photo_submissions` (pending\|approved\|rejected, `rights_confirmed_at`, one pending per climber per wall); `walls.image_credit` |
 
 ## Wall images
 
@@ -207,6 +214,15 @@ implementation, wired in `config/StorageConfig.kt` from `config/R2Properties.kt`
 keeps only the resized JPEG from `ImageVariantService` — no original or thumbnail — so stored photos stay small
 even if a client skips its own compression. `user_route_ticks.photo_key` holds the key; `TickResponse.photoUrl` is
 the presigned URL. Deleting a tick deletes its photo object; cascade deletes (user/route/wall) do not.
+
+**Photo Submissions** (`WallPhotoSubmissionService`, crag walls only): any climber can send in a picture of a crag wall, and
+an admin approves or rejects it. The climber must send `rightsConfirmed=true` (they took it and it may be shown with their name);
+the time is kept in `rights_confirmed_at`. Only the re-encoded JPEG is stored, under `submissions/`, so EXIF (GPS, camera) never
+reaches storage; WebP is refused because `ImageVariantService` can't re-encode it. A pending submission is never part of
+`WallResponse`. Approving copies it into the wall's three keys through `WallService.replaceImageFromSubmission` and sets
+`walls.image_credit` to the climber's display name (`WallResponse.imageCredit`); an admin's own upload or delete clears the credit.
+Approved and rejected rows keep their consent record with `photo_key = NULL`. Review locks the row (`FOR UPDATE OF s`), so a photo
+can't be reviewed twice. Cascade deletes (wall, user) leave the object behind, like tick photos.
 
 ## Climbing gyms
 

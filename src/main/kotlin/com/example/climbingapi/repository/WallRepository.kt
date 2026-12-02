@@ -25,24 +25,15 @@ class WallRepository(
             imageKey = rs.getString("image_key"),
             createdAt = createdTime,
             optimizedKey = rs.getString("optimized_key"),
-            thumbnailKey = rs.getString("thumbnail_key")
+            thumbnailKey = rs.getString("thumbnail_key"),
+            imageCredit = rs.getString("image_credit")
         )
     }
 
     fun getAll(page: Int, size: Int): List<Wall> {
         val sql = """
             SELECT
-                id,
-                area_id,
-                name,
-                description,
-                latitude,
-                longitude,
-                approach_info,
-                image_key,
-                created_at,
-                optimized_key,
-                thumbnail_key
+                $COLUMNS
             FROM walls
             ORDER BY id
             LIMIT ? OFFSET ?
@@ -57,17 +48,7 @@ class WallRepository(
     fun getById(id: Int): Wall? {
         val sql = """
             SELECT
-                id,
-                area_id,
-                name,
-                description,
-                latitude,
-                longitude,
-                approach_info,
-                image_key,
-                created_at,
-                optimized_key,
-                thumbnail_key
+                $COLUMNS
             FROM walls
             WHERE id = ?
         """.trimIndent()
@@ -89,17 +70,7 @@ class WallRepository(
                 longitude = ?,
                 approach_info = ?
             WHERE id = ?
-            RETURNING id,
-                      area_id,
-                      name,
-                      description,
-                      latitude,
-                      longitude,
-                      approach_info,
-                      image_key,
-                      created_at,
-                      optimized_key,
-                      thumbnail_key
+            RETURNING $COLUMNS
         """.trimIndent()
         return jdbcTemplate.query(
             sql,
@@ -114,32 +85,27 @@ class WallRepository(
         ).firstOrNull()
     }
 
-    /** Sets all three image keys; nulls clear the wall's image. */
-    fun updateImageKeys(id: Int, imageKey: String?, optimizedKey: String?, thumbnailKey: String?): Wall? {
+    /** Sets all three image keys and the credit; nulls clear the wall's image. */
+    fun updateImageKeys(
+        id: Int,
+        imageKey: String?,
+        optimizedKey: String?,
+        thumbnailKey: String?,
+        imageCredit: String? = null
+    ): Wall? {
         val sql = """
             UPDATE walls
-            SET image_key = ?, optimized_key = ?, thumbnail_key = ?
+            SET image_key = ?, optimized_key = ?, thumbnail_key = ?, image_credit = ?
             WHERE id = ?
-            RETURNING id, area_id, name, description, latitude, longitude,
-                      approach_info, image_key, created_at, optimized_key, thumbnail_key
+            RETURNING $COLUMNS
         """.trimIndent()
-        return jdbcTemplate.query(sql, wallRowMapper, imageKey, optimizedKey, thumbnailKey, id).firstOrNull()
+        return jdbcTemplate.query(sql, wallRowMapper, imageKey, optimizedKey, thumbnailKey, imageCredit, id).firstOrNull()
     }
 
     fun findByAreaId(areaId: Int): List<Wall> {
         val sql = """
             SELECT
-                id,
-                area_id,
-                name,
-                description,
-                latitude,
-                longitude,
-                approach_info,
-                image_key,
-                created_at,
-                optimized_key,
-                thumbnail_key
+                $COLUMNS
             FROM walls
             WHERE area_id = ?
             ORDER BY id
@@ -154,8 +120,7 @@ class WallRepository(
                 approach_info, image_key, optimized_key, thumbnail_key
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            RETURNING id, area_id, name, description, latitude, longitude,
-                      approach_info, image_key, created_at, optimized_key, thumbnail_key
+            RETURNING $COLUMNS
         """.trimIndent()
 
         return jdbcTemplate.query(
@@ -168,13 +133,17 @@ class WallRepository(
     fun findWallsNeedingBackfill(): List<Wall> {
         val sql = """
             SELECT
-                id, area_id, name, description, latitude, longitude,
-                approach_info, image_key, created_at, optimized_key, thumbnail_key
+                $COLUMNS
             FROM walls
             WHERE image_key IS NOT NULL
               AND (optimized_key IS NULL OR thumbnail_key IS NULL)
             ORDER BY id
         """.trimIndent()
         return jdbcTemplate.query(sql, wallRowMapper)
+    }
+
+    private companion object {
+        const val COLUMNS = "id, area_id, name, description, latitude, longitude, approach_info, " +
+            "image_key, created_at, optimized_key, thumbnail_key, image_credit"
     }
 }

@@ -228,7 +228,7 @@ class WallServiceTest {
         `when`(storageService.get("walls/b.png")).thenReturn(byteArrayOf(1))
         `when`(imageVariantService.generate(any(), any())).thenReturn(variants)
         `when`(storageService.upload(any(), any())).thenReturn("walls/opt", "walls/thumb")
-        `when`(wallRepository.updateImageKeys(eq(7), any(), any(), any())).thenReturn(b)
+        `when`(wallRepository.updateImageKeys(eq(7), any(), any(), any(), any())).thenReturn(b)
 
         val result = wallService.backfillImages()
 

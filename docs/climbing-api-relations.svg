@@ -1,0 +1,515 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="1075" viewBox="0 0 1690 1075" role="img" aria-label="climbing-api Relational Data Model (V1–V14)">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#CBD5E1" fill-opacity="0.55"/>
+    </pattern>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <filter id="legend-shadow" x="-4%" y="-15%" width="108%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <clipPath id="clip-0"><rect x="70" y="120" width="320" height="238" rx="9"/></clipPath>
+    <clipPath id="clip-1"><rect x="470" y="120" width="330" height="304" rx="9"/></clipPath>
+    <clipPath id="clip-2"><rect x="880" y="120" width="330" height="392" rx="9"/></clipPath>
+    <clipPath id="clip-3"><rect x="1290" y="120" width="330" height="260" rx="9"/></clipPath>
+    <clipPath id="clip-4"><rect x="70" y="570" width="350" height="260" rx="9"/></clipPath>
+    <clipPath id="clip-5"><rect x="495" y="590" width="305" height="172" rx="9"/></clipPath>
+    <clipPath id="clip-6"><rect x="495" y="845" width="305" height="150" rx="9"/></clipPath>
+    <clipPath id="clip-7"><rect x="880" y="635" width="330" height="238" rx="9"/></clipPath>
+    <clipPath id="clip-8"><rect x="1290" y="670" width="330" height="128" rx="9"/></clipPath>
+    <style>
+      .title { font: 700 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #64748B; }
+      .legend { font: 500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #334155; }
+      .legend-muted { font: 500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #64748B; }
+      .tbl-hdr { font: 700 12.5px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #FFFFFF; }
+      .col-name { font: 400 11px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #1E293B; }
+      .col-pk { font: 600 11px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #0F172A; }
+      .col-type { font: 400 10px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #64748B; }
+      .badge { font: 700 8.5px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .footer { font: 500 9px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #475569; }
+      .edge-label { font: 500 9.5px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#F8FAFC"/>
+  <rect width="100%" height="100%" fill="url(#dot-grid)"/>
+
+  <!-- Header & Legend -->
+  <text x="70" y="48" class="title">climbing-api — Relational Data Model</text>
+  <text x="70" y="70" class="subtitle">PostgreSQL 16  ·  Flyway V1–V14  ·  9 Domain Tables  ·  15 Foreign Keys</text>
+
+  <g filter="url(#legend-shadow)">
+    <rect x="915" y="26" width="705" height="54" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+  <g>
+    <circle cx="935.5" cy="44" r="4.5" fill="#1E40AF"/><text x="945" y="47.5" class="legend">Catalog</text>
+    <circle cx="1005.5" cy="44" r="4.5" fill="#0F766E"/><text x="1015" y="47.5" class="legend">Activity &amp; Logbook</text>
+    <circle cx="1136.5" cy="44" r="4.5" fill="#4338CA"/><text x="1146" y="47.5" class="legend">Social</text>
+    <line x1="1200" y1="44" x2="1222" y2="44" stroke="#475569" stroke-width="1.8"/>
+    <text x="1227" y="47.5" class="legend">ON DELETE CASCADE</text>
+    <line x1="1360" y1="44" x2="1382" y2="44" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="1387" y="47.5" class="legend">ON DELETE SET NULL</text>
+  </g>
+  <g>
+    <rect x="931.0" y="57.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="940.9" y="67.0" text-anchor="middle" class="badge" fill="#B45309">PK</text><text x="955.7" y="67.5" class="legend-muted">Primary Key</text>
+    <rect x="1036.0" y="57.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1045.8" y="67.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text><text x="1060.7" y="67.5" class="legend-muted">Foreign Key</text>
+    <rect x="1141.0" y="57.0" width="19.7" height="14.0" rx="3.5" fill="#D1FAE5"/><text x="1150.8" y="67.0" text-anchor="middle" class="badge" fill="#047857">UK</text><text x="1165.7" y="67.5" class="legend-muted">Unique</text>
+    <rect x="1217.0" y="57.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1226.8" y="67.0" text-anchor="middle" class="badge" fill="#475569">NN</text><text x="1241.7" y="67.5" class="legend-muted">NOT NULL</text>
+    <text x="1313.0" y="67.5" class="legend">Notation:  | = 1   |o = 0..1   o&lt; = 0..*</text>
+  </g>
+
+  <!-- Foreign Key Connectors -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 390.0 165.0 L 418.0 165.0 Q 425.0 165.0 425.0 172.0 L 425.0 180.0 Q 425.0 187.0 432.0 187.0 L 470.0 187.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 390.0 165.0 L 418.0 165.0 Q 425.0 165.0 425.0 172.0 L 425.0 180.0 Q 425.0 187.0 432.0 187.0 L 470.0 187.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="398.0" y1="160.0" x2="398.0" y2="170.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 460.0 187.0 L 469.0 181.5 M 460.0 187.0 L 469.0 192.5" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="455.5" cy="187.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 800.0 165.0 L 833.0 165.0 Q 840.0 165.0 840.0 172.0 L 840.0 180.0 Q 840.0 187.0 847.0 187.0 L 880.0 187.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 165.0 L 833.0 165.0 Q 840.0 165.0 840.0 172.0 L 840.0 180.0 Q 840.0 187.0 847.0 187.0 L 880.0 187.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="808.0" y1="160.0" x2="808.0" y2="170.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 870.0 187.0 L 879.0 181.5 M 870.0 187.0 L 879.0 192.5" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="865.5" cy="187.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 1210.0 165.0 L 1241.0 165.0 Q 1248.0 165.0 1248.0 172.0 L 1248.0 202.0 Q 1248.0 209.0 1255.0 209.0 L 1290.0 209.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 1210.0 165.0 L 1241.0 165.0 Q 1248.0 165.0 1248.0 172.0 L 1248.0 202.0 Q 1248.0 209.0 1255.0 209.0 L 1290.0 209.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="1218.0" y1="160.0" x2="1218.0" y2="170.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 1280.0 209.0 L 1289.0 203.5 M 1280.0 209.0 L 1289.0 214.5" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="1275.5" cy="209.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 470.0 165.0 L 451.0 165.0 Q 444.0 165.0 444.0 172.0 L 444.0 630.0 Q 444.0 637.0 437.0 637.0 L 420.0 637.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 470.0 165.0 L 451.0 165.0 Q 444.0 165.0 444.0 172.0 L 444.0 630.0 Q 444.0 637.0 437.0 637.0 L 420.0 637.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="462.0" y1="160.0" x2="462.0" y2="170.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 430.0 637.0 L 421.0 631.5 M 430.0 637.0 L 421.0 642.5" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="434.5" cy="637.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 495.0 635.0 L 469.0 635.0 Q 462.0 635.0 462.0 642.0 L 462.0 652.0 Q 462.0 659.0 455.0 659.0 L 420.0 659.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 495.0 635.0 L 469.0 635.0 Q 462.0 635.0 462.0 642.0 L 462.0 652.0 Q 462.0 659.0 455.0 659.0 L 420.0 659.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="487.0" y1="630.0" x2="487.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 430.0 659.0 L 421.0 653.5 M 430.0 659.0 L 421.0 664.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="434.5" cy="659.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 495.0 635.0 L 461.0 635.0 Q 454.0 635.0 454.0 642.0 L 454.0 784.0 Q 454.0 791.0 447.0 791.0 L 420.0 791.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 495.0 635.0 L 461.0 635.0 Q 454.0 635.0 454.0 642.0 L 454.0 784.0 Q 454.0 791.0 447.0 791.0 L 420.0 791.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.65" stroke-dasharray="5 4"/>
+    <line x1="487.0" y1="630.0" x2="487.0" y2="640.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="480.0" cy="635.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 430.0 791.0 L 421.0 785.5 M 430.0 791.0 L 421.0 796.5" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="434.5" cy="791.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 800.0 635.0 L 831.0 635.0 Q 838.0 635.0 838.0 628.0 L 838.0 458.0 Q 838.0 451.0 845.0 451.0 L 880.0 451.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 635.0 L 831.0 635.0 Q 838.0 635.0 838.0 628.0 L 838.0 458.0 Q 838.0 451.0 845.0 451.0 L 880.0 451.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.65" stroke-dasharray="5 4"/>
+    <line x1="808.0" y1="630.0" x2="808.0" y2="640.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="815.0" cy="635.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 870.0 451.0 L 879.0 445.5 M 870.0 451.0 L 879.0 456.5" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="865.5" cy="451.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 800.0 635.0 L 815.0 635.0 Q 822.0 635.0 822.0 628.0 L 822.0 597.0 Q 822.0 590.0 829.0 590.0 L 1229.0 590.0 Q 1236.0 590.0 1236.0 583.0 L 1236.0 194.0 Q 1236.0 187.0 1243.0 187.0 L 1290.0 187.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 635.0 L 815.0 635.0 Q 822.0 635.0 822.0 628.0 L 822.0 597.0 Q 822.0 590.0 829.0 590.0 L 1229.0 590.0 Q 1236.0 590.0 1236.0 583.0 L 1236.0 194.0 Q 1236.0 187.0 1243.0 187.0 L 1290.0 187.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="808.0" y1="630.0" x2="808.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 1280.0 187.0 L 1289.0 181.5 M 1280.0 187.0 L 1289.0 192.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="1275.5" cy="187.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 1210.0 680.0 L 1251.0 680.0 Q 1258.0 680.0 1258.0 673.0 L 1258.0 348.0 Q 1258.0 341.0 1265.0 341.0 L 1290.0 341.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 1210.0 680.0 L 1251.0 680.0 Q 1258.0 680.0 1258.0 673.0 L 1258.0 348.0 Q 1258.0 341.0 1265.0 341.0 L 1290.0 341.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.65" stroke-dasharray="5 4"/>
+    <line x1="1218.0" y1="675.0" x2="1218.0" y2="685.0" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="1225.0" cy="680.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 1280.0 341.0 L 1289.0 335.5 M 1280.0 341.0 L 1289.0 346.5" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <circle cx="1275.5" cy="341.0" r="3.2" fill="#F8FAFC" stroke="#64748B" stroke-opacity="0.78" stroke-width="1.6"/>
+    <path d="M 800.0 635.0 L 841.0 635.0 Q 848.0 635.0 848.0 642.0 L 848.0 695.0 Q 848.0 702.0 855.0 702.0 L 880.0 702.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 635.0 L 841.0 635.0 Q 848.0 635.0 848.0 642.0 L 848.0 695.0 Q 848.0 702.0 855.0 702.0 L 880.0 702.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="808.0" y1="630.0" x2="808.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 870.0 702.0 L 879.0 696.5 M 870.0 702.0 L 879.0 707.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="865.5" cy="702.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 70.0 165.0 L 41.0 165.0 Q 34.0 165.0 34.0 172.0 L 34.0 1013.0 Q 34.0 1020.0 41.0 1020.0 L 851.0 1020.0 Q 858.0 1020.0 858.0 1013.0 L 858.0 753.0 Q 858.0 746.0 865.0 746.0 L 880.0 746.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 70.0 165.0 L 41.0 165.0 Q 34.0 165.0 34.0 172.0 L 34.0 1013.0 Q 34.0 1020.0 41.0 1020.0 L 851.0 1020.0 Q 858.0 1020.0 858.0 1013.0 L 858.0 753.0 Q 858.0 746.0 865.0 746.0 L 880.0 746.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="62.0" y1="160.0" x2="62.0" y2="170.0" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="55.0" cy="165.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 870.0 746.0 L 879.0 740.5 M 870.0 746.0 L 879.0 751.5" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="865.5" cy="746.0" r="3.2" fill="#F8FAFC" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.6"/>
+    <rect x="155" y="1004" width="53.4" height="14" fill="#F8FAFC"/>
+    <text x="160" y="1015" class="edge-label">area_id</text>
+    <path d="M 1210.0 680.0 L 1239.0 680.0 Q 1246.0 680.0 1246.0 687.0 L 1246.0 708.0 Q 1246.0 715.0 1253.0 715.0 L 1290.0 715.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 1210.0 680.0 L 1239.0 680.0 Q 1246.0 680.0 1246.0 687.0 L 1246.0 708.0 Q 1246.0 715.0 1253.0 715.0 L 1290.0 715.0" stroke="#14B8A6" stroke-opacity="0.80" stroke-width="1.65"/>
+    <line x1="1218.0" y1="675.0" x2="1218.0" y2="685.0" stroke="#14B8A6" stroke-opacity="0.80" stroke-width="1.6"/>
+    <path d="M 1280.0 715.0 L 1289.0 709.5 M 1280.0 715.0 L 1289.0 720.5" stroke="#14B8A6" stroke-opacity="0.80" stroke-width="1.6"/>
+    <circle cx="1275.5" cy="715.0" r="3.2" fill="#F8FAFC" stroke="#14B8A6" stroke-opacity="0.80" stroke-width="1.6"/>
+    <path d="M 800.0 635.0 L 823.0 635.0 Q 830.0 635.0 830.0 642.0 L 830.0 943.0 Q 830.0 950.0 837.0 950.0 L 1239.0 950.0 Q 1246.0 950.0 1246.0 943.0 L 1246.0 744.0 Q 1246.0 737.0 1253.0 737.0 L 1290.0 737.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 635.0 L 823.0 635.0 Q 830.0 635.0 830.0 642.0 L 830.0 943.0 Q 830.0 950.0 837.0 950.0 L 1239.0 950.0 Q 1246.0 950.0 1246.0 943.0 L 1246.0 744.0 Q 1246.0 737.0 1253.0 737.0 L 1290.0 737.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="808.0" y1="630.0" x2="808.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 1280.0 737.0 L 1289.0 731.5 M 1280.0 737.0 L 1289.0 742.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="1275.5" cy="737.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 495.0 635.0 L 479.0 635.0 Q 472.0 635.0 472.0 642.0 L 472.0 883.0 Q 472.0 890.0 479.0 890.0 L 495.0 890.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 495.0 635.0 L 479.0 635.0 Q 472.0 635.0 472.0 642.0 L 472.0 883.0 Q 472.0 890.0 479.0 890.0 L 495.0 890.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="487.0" y1="630.0" x2="487.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 485.0 890.0 L 494.0 884.5 M 485.0 890.0 L 494.0 895.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="480.5" cy="890.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 800.0 635.0 L 807.0 635.0 Q 814.0 635.0 814.0 642.0 L 814.0 905.0 Q 814.0 912.0 807.0 912.0 L 800.0 912.0" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="4.5"/>
+    <path d="M 800.0 635.0 L 807.0 635.0 Q 814.0 635.0 814.0 642.0 L 814.0 905.0 Q 814.0 912.0 807.0 912.0 L 800.0 912.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.65"/>
+    <line x1="808.0" y1="630.0" x2="808.0" y2="640.0" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <path d="M 810.0 912.0 L 801.0 906.5 M 810.0 912.0 L 801.0 917.5" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+    <circle cx="814.5" cy="912.0" r="3.2" fill="#F8FAFC" stroke="#6366F1" stroke-opacity="0.75" stroke-width="1.6"/>
+  </g>
+
+  <!-- Table Cards -->
+  <g>
+    <rect x="70" y="120" width="320" height="238" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-0)">
+      <rect x="70" y="120" width="320" height="34" fill="#1E40AF"/>
+      <text x="82" y="141.5" class="tbl-hdr">climbing_areas</text>
+      <rect x="80.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="89.8" y="168.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="105.7" y="168.5" class="col-pk">id</text>
+      <rect x="360.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="369.9" y="168.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="354.0" y="168.5" text-anchor="end" class="col-type">int</text>
+      <line x1="70" y1="176.0" x2="390" y2="176.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="190.5" class="col-name">name</text>
+      <text x="380.0" y="190.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="70" y1="198.0" x2="390" y2="198.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="212.5" class="col-name">description</text>
+      <text x="380.0" y="212.5" text-anchor="end" class="col-type">text</text>
+      <line x1="70" y1="220.0" x2="390" y2="220.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="234.5" class="col-name">latitude</text>
+      <text x="380.0" y="234.5" text-anchor="end" class="col-type">numeric(10,8)</text>
+      <line x1="70" y1="242.0" x2="390" y2="242.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="256.5" class="col-name">longitude</text>
+      <text x="380.0" y="256.5" text-anchor="end" class="col-type">numeric(11,8)</text>
+      <line x1="70" y1="264.0" x2="390" y2="264.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="278.5" class="col-name">region</text>
+      <text x="380.0" y="278.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="70" y1="286.0" x2="390" y2="286.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="300.5" class="col-name">created_at</text>
+      <text x="380.0" y="300.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="70" y1="308.0" x2="390" y2="308.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="322.5" class="col-name">type</text>
+      <rect x="360.0" y="312.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="369.9" y="322.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="354.0" y="322.5" text-anchor="end" class="col-type">varchar(10)</text>
+      <rect x="70" y="336" width="320" height="22" fill="#F8FAFC"/>
+      <line x1="70" y1="336" x2="390" y2="336" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="80" y="350.5" class="footer">CHECK: type IN ('crag', 'gym')</text>
+    </g>
+    <rect x="70" y="120" width="320" height="238" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="470" y="120" width="330" height="304" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-1)">
+      <rect x="470" y="120" width="330" height="34" fill="#1E40AF"/>
+      <text x="482" y="141.5" class="tbl-hdr">walls</text>
+      <rect x="480.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="489.9" y="168.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="505.7" y="168.5" class="col-pk">id</text>
+      <rect x="770.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="168.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="168.5" text-anchor="end" class="col-type">int</text>
+      <line x1="470" y1="176.0" x2="800" y2="176.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="480.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="489.9" y="190.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="505.7" y="190.5" class="col-name">area_id</text>
+      <rect x="770.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="190.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="190.5" text-anchor="end" class="col-type">int</text>
+      <line x1="470" y1="198.0" x2="800" y2="198.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="212.5" class="col-name">name</text>
+      <text x="790.0" y="212.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="470" y1="220.0" x2="800" y2="220.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="234.5" class="col-name">description</text>
+      <text x="790.0" y="234.5" text-anchor="end" class="col-type">text</text>
+      <line x1="470" y1="242.0" x2="800" y2="242.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="256.5" class="col-name">latitude</text>
+      <text x="790.0" y="256.5" text-anchor="end" class="col-type">numeric(10,8)</text>
+      <line x1="470" y1="264.0" x2="800" y2="264.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="278.5" class="col-name">longitude</text>
+      <text x="790.0" y="278.5" text-anchor="end" class="col-type">numeric(11,8)</text>
+      <line x1="470" y1="286.0" x2="800" y2="286.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="300.5" class="col-name">approach_info</text>
+      <text x="790.0" y="300.5" text-anchor="end" class="col-type">text</text>
+      <line x1="470" y1="308.0" x2="800" y2="308.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="322.5" class="col-name">created_at</text>
+      <text x="790.0" y="322.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="470" y1="330.0" x2="800" y2="330.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="344.5" class="col-name">image_key</text>
+      <text x="790.0" y="344.5" text-anchor="end" class="col-type">varchar(512)</text>
+      <line x1="470" y1="352.0" x2="800" y2="352.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="366.5" class="col-name">optimized_key</text>
+      <text x="790.0" y="366.5" text-anchor="end" class="col-type">varchar(512)</text>
+      <line x1="470" y1="374.0" x2="800" y2="374.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="388.5" class="col-name">thumbnail_key</text>
+      <text x="790.0" y="388.5" text-anchor="end" class="col-type">varchar(512)</text>
+      <line x1="470" y1="396.0" x2="800" y2="396.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="506.0" y="410.5" class="col-name">image_credit</text>
+      <text x="790.0" y="410.5" text-anchor="end" class="col-type">varchar(100)</text>
+    </g>
+    <rect x="470" y="120" width="330" height="304" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="880" y="120" width="330" height="392" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-2)">
+      <rect x="880" y="120" width="330" height="34" fill="#1E40AF"/>
+      <text x="892" y="141.5" class="tbl-hdr">routes</text>
+      <rect x="890.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="899.9" y="168.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="915.7" y="168.5" class="col-pk">id</text>
+      <rect x="1180.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="168.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="168.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="176.0" x2="1210" y2="176.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="890.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="899.9" y="190.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="915.7" y="190.5" class="col-name">wall_id</text>
+      <rect x="1180.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="190.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="190.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="198.0" x2="1210" y2="198.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="212.5" class="col-name">name</text>
+      <text x="1200.0" y="212.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="880" y1="220.0" x2="1210" y2="220.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="234.5" class="col-name">grade</text>
+      <text x="1200.0" y="234.5" text-anchor="end" class="col-type">varchar(50)</text>
+      <line x1="880" y1="242.0" x2="1210" y2="242.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="256.5" class="col-name">length</text>
+      <text x="1200.0" y="256.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="264.0" x2="1210" y2="264.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="278.5" class="col-name">style</text>
+      <text x="1200.0" y="278.5" text-anchor="end" class="col-type">varchar(50)</text>
+      <line x1="880" y1="286.0" x2="1210" y2="286.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="300.5" class="col-name">bolts</text>
+      <text x="1200.0" y="300.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="308.0" x2="1210" y2="308.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="322.5" class="col-name">rope_lengths</text>
+      <text x="1200.0" y="322.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="330.0" x2="1210" y2="330.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="344.5" class="col-name">first_ascendant</text>
+      <text x="1200.0" y="344.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="880" y1="352.0" x2="1210" y2="352.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="366.5" class="col-name">description</text>
+      <text x="1200.0" y="366.5" text-anchor="end" class="col-type">text</text>
+      <line x1="880" y1="374.0" x2="1210" y2="374.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="388.5" class="col-name">created_at</text>
+      <text x="1200.0" y="388.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="880" y1="396.0" x2="1210" y2="396.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="410.5" class="col-name">hold_color</text>
+      <text x="1200.0" y="410.5" text-anchor="end" class="col-type">varchar(30)</text>
+      <line x1="880" y1="418.0" x2="1210" y2="418.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="432.5" class="col-name">retired_at</text>
+      <text x="1200.0" y="432.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="880" y1="440.0" x2="1210" y2="440.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="890.0" y="444.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="899.9" y="454.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="915.7" y="454.5" class="col-name">created_by</text>
+      <text x="1200.0" y="454.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="462.0" x2="1210" y2="462.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="476.5" class="col-name">grade_band</text>
+      <text x="1200.0" y="476.5" text-anchor="end" class="col-type">varchar(30)</text>
+      <rect x="880" y="490" width="330" height="22" fill="#F8FAFC"/>
+      <line x1="880" y1="490" x2="1210" y2="490" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="890" y="504.5" class="footer">CHECK: style IN (sport|trad|boulder|toprope|speed)</text>
+    </g>
+    <rect x="880" y="120" width="330" height="392" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="1290" y="120" width="330" height="260" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-3)">
+      <rect x="1290" y="120" width="330" height="34" fill="#0F766E"/>
+      <text x="1302" y="141.5" class="tbl-hdr">user_route_ticks</text>
+      <rect x="1300.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="1309.8" y="168.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="1325.7" y="168.5" class="col-pk">id</text>
+      <rect x="1590.0" y="158.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="168.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="168.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="176.0" x2="1620" y2="176.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="1300.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1309.8" y="190.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="1325.7" y="190.5" class="col-name">user_id</text>
+      <rect x="1590.0" y="180.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="190.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="190.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="198.0" x2="1620" y2="198.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="1300.0" y="202.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1309.8" y="212.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="1325.7" y="212.5" class="col-name">route_id</text>
+      <rect x="1590.0" y="202.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="212.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="212.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="220.0" x2="1620" y2="220.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="234.5" class="col-name">ticked_at</text>
+      <text x="1610.0" y="234.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="1290" y1="242.0" x2="1620" y2="242.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="256.5" class="col-name">style</text>
+      <text x="1610.0" y="256.5" text-anchor="end" class="col-type">varchar(50)</text>
+      <line x1="1290" y1="264.0" x2="1620" y2="264.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="278.5" class="col-name">rating</text>
+      <text x="1610.0" y="278.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="286.0" x2="1620" y2="286.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="300.5" class="col-name">personal_note</text>
+      <text x="1610.0" y="300.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="1290" y1="308.0" x2="1620" y2="308.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="322.5" class="col-name">photo_key</text>
+      <text x="1610.0" y="322.5" text-anchor="end" class="col-type">varchar(512)</text>
+      <line x1="1290" y1="330.0" x2="1620" y2="330.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="1300.0" y="334.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1309.8" y="344.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="1325.7" y="344.5" class="col-name">activity_id</text>
+      <text x="1610.0" y="344.5" text-anchor="end" class="col-type">int</text>
+      <rect x="1290" y="358" width="330" height="22" fill="#F8FAFC"/>
+      <line x1="1290" y1="358" x2="1620" y2="358" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="1300" y="372.5" class="footer">UNIQUE (user_id, route_id)</text>
+    </g>
+    <rect x="1290" y="120" width="330" height="260" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="70" y="570" width="350" height="260" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-4)">
+      <rect x="70" y="570" width="350" height="34" fill="#1E40AF"/>
+      <text x="82" y="591.5" class="tbl-hdr">wall_photo_submissions</text>
+      <rect x="80.0" y="608.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="89.8" y="618.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="105.7" y="618.5" class="col-pk">id</text>
+      <rect x="390.0" y="608.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="618.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="618.5" text-anchor="end" class="col-type">serial</text>
+      <line x1="70" y1="626.0" x2="420" y2="626.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="80.0" y="630.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="89.8" y="640.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="105.7" y="640.5" class="col-name">wall_id</text>
+      <rect x="390.0" y="630.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="640.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="640.5" text-anchor="end" class="col-type">int</text>
+      <line x1="70" y1="648.0" x2="420" y2="648.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="80.0" y="652.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="89.8" y="662.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="105.7" y="662.5" class="col-name">user_id</text>
+      <rect x="390.0" y="652.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="662.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="662.5" text-anchor="end" class="col-type">int</text>
+      <line x1="70" y1="670.0" x2="420" y2="670.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="684.5" class="col-name">photo_key</text>
+      <text x="410.0" y="684.5" text-anchor="end" class="col-type">varchar(512)</text>
+      <line x1="70" y1="692.0" x2="420" y2="692.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="706.5" class="col-name">status</text>
+      <rect x="390.0" y="696.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="706.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="706.5" text-anchor="end" class="col-type">varchar(10)</text>
+      <line x1="70" y1="714.0" x2="420" y2="714.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="728.5" class="col-name">rights_confirmed_at</text>
+      <rect x="390.0" y="718.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="728.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="728.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="70" y1="736.0" x2="420" y2="736.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="750.5" class="col-name">created_at</text>
+      <rect x="390.0" y="740.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="399.9" y="750.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="384.0" y="750.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="70" y1="758.0" x2="420" y2="758.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="106.0" y="772.5" class="col-name">reviewed_at</text>
+      <text x="410.0" y="772.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="70" y1="780.0" x2="420" y2="780.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="80.0" y="784.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="89.8" y="794.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="105.7" y="794.5" class="col-name">reviewed_by</text>
+      <text x="410.0" y="794.5" text-anchor="end" class="col-type">int</text>
+      <rect x="70" y="808" width="350" height="22" fill="#F8FAFC"/>
+      <line x1="70" y1="808" x2="420" y2="808" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="80" y="822.5" class="footer">UNIQUE (wall_id, user_id) WHERE status = 'pending'</text>
+    </g>
+    <rect x="70" y="570" width="350" height="260" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="495" y="590" width="305" height="172" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-5)">
+      <rect x="495" y="590" width="305" height="34" fill="#4338CA"/>
+      <text x="507" y="611.5" class="tbl-hdr">users</text>
+      <rect x="505.0" y="628.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="514.9" y="638.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="530.7" y="638.5" class="col-pk">id</text>
+      <rect x="770.0" y="628.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="638.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="638.5" text-anchor="end" class="col-type">int</text>
+      <line x1="495" y1="646.0" x2="800" y2="646.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="505.0" y="650.0" width="19.7" height="14.0" rx="3.5" fill="#D1FAE5"/><text x="514.9" y="660.0" text-anchor="middle" class="badge" fill="#047857">UK</text>
+      <text x="530.7" y="660.5" class="col-name">email</text>
+      <rect x="770.0" y="650.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="660.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="660.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="495" y1="668.0" x2="800" y2="668.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="531.0" y="682.5" class="col-name">display_name</text>
+      <text x="790.0" y="682.5" text-anchor="end" class="col-type">varchar(255)</text>
+      <line x1="495" y1="690.0" x2="800" y2="690.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="531.0" y="704.5" class="col-name">created_at</text>
+      <text x="790.0" y="704.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="495" y1="712.0" x2="800" y2="712.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="505.0" y="716.0" width="19.7" height="14.0" rx="3.5" fill="#D1FAE5"/><text x="514.9" y="726.0" text-anchor="middle" class="badge" fill="#047857">UK</text>
+      <text x="530.7" y="726.5" class="col-name">auth0_id</text>
+      <text x="790.0" y="726.5" text-anchor="end" class="col-type">varchar(128)</text>
+      <line x1="495" y1="734.0" x2="800" y2="734.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="531.0" y="748.5" class="col-name">share_activity</text>
+      <rect x="770.0" y="738.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="748.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="748.5" text-anchor="end" class="col-type">boolean</text>
+    </g>
+    <rect x="495" y="590" width="305" height="172" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="495" y="845" width="305" height="150" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-6)">
+      <rect x="495" y="845" width="305" height="34" fill="#4338CA"/>
+      <text x="507" y="866.5" class="tbl-hdr">follows</text>
+      <rect x="505.0" y="883.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="514.9" y="893.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <rect x="527.7" y="883.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="537.6" y="893.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="552.4" y="893.5" class="col-pk">follower_id</text>
+      <rect x="770.0" y="883.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="893.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="893.5" text-anchor="end" class="col-type">int</text>
+      <line x1="495" y1="901.0" x2="800" y2="901.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="505.0" y="905.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="514.9" y="915.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <rect x="527.7" y="905.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="537.6" y="915.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="552.4" y="915.5" class="col-pk">followee_id</text>
+      <rect x="770.0" y="905.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="915.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="915.5" text-anchor="end" class="col-type">int</text>
+      <line x1="495" y1="923.0" x2="800" y2="923.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="531.0" y="937.5" class="col-name">created_at</text>
+      <rect x="770.0" y="927.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="937.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="937.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="495" y1="945.0" x2="800" y2="945.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="531.0" y="959.5" class="col-name">status</text>
+      <rect x="770.0" y="949.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="779.9" y="959.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="764.0" y="959.5" text-anchor="end" class="col-type">varchar(10)</text>
+      <rect x="495" y="973" width="305" height="22" fill="#F8FAFC"/>
+      <line x1="495" y1="973" x2="800" y2="973" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="505" y="987.5" class="footer">CHECK: follower &lt;&gt; followee · active | blocked</text>
+    </g>
+    <rect x="495" y="845" width="305" height="150" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="880" y="635" width="330" height="238" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-7)">
+      <rect x="880" y="635" width="330" height="34" fill="#0F766E"/>
+      <text x="892" y="656.5" class="tbl-hdr">activities</text>
+      <rect x="890.0" y="673.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="899.9" y="683.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <text x="915.7" y="683.5" class="col-pk">id</text>
+      <rect x="1180.0" y="673.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="683.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="683.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="691.0" x2="1210" y2="691.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="890.0" y="695.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="899.9" y="705.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="915.7" y="705.5" class="col-name">user_id</text>
+      <rect x="1180.0" y="695.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="705.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="705.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="713.0" x2="1210" y2="713.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="727.5" class="col-name">type</text>
+      <rect x="1180.0" y="717.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="727.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="727.5" text-anchor="end" class="col-type">varchar(30)</text>
+      <line x1="880" y1="735.0" x2="1210" y2="735.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="890.0" y="739.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="899.9" y="749.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="915.7" y="749.5" class="col-name">area_id</text>
+      <text x="1200.0" y="749.5" text-anchor="end" class="col-type">int</text>
+      <line x1="880" y1="757.0" x2="1210" y2="757.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="771.5" class="col-name">activity_date</text>
+      <text x="1200.0" y="771.5" text-anchor="end" class="col-type">date</text>
+      <line x1="880" y1="779.0" x2="1210" y2="779.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="793.5" class="col-name">shared</text>
+      <rect x="1180.0" y="783.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="793.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="793.5" text-anchor="end" class="col-type">boolean</text>
+      <line x1="880" y1="801.0" x2="1210" y2="801.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="815.5" class="col-name">created_at</text>
+      <rect x="1180.0" y="805.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="815.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="815.5" text-anchor="end" class="col-type">timestamptz</text>
+      <line x1="880" y1="823.0" x2="1210" y2="823.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="916.0" y="837.5" class="col-name">last_tick_at</text>
+      <rect x="1180.0" y="827.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1189.8" y="837.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1174.0" y="837.5" text-anchor="end" class="col-type">timestamptz</text>
+      <rect x="880" y="851" width="330" height="22" fill="#F8FAFC"/>
+      <line x1="880" y1="851" x2="1210" y2="851" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="890" y="865.5" class="footer">UNIQUE (user_id, area_id, activity_date) WHERE session</text>
+    </g>
+    <rect x="880" y="635" width="330" height="238" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="1290" y="670" width="330" height="128" rx="9" fill="#FFFFFF" filter="url(#card-shadow)"/>
+    <g clip-path="url(#clip-8)">
+      <rect x="1290" y="670" width="330" height="34" fill="#4338CA"/>
+      <text x="1302" y="691.5" class="tbl-hdr">kudos</text>
+      <rect x="1300.0" y="708.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="1309.8" y="718.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <rect x="1322.7" y="708.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1332.5" y="718.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="1347.4" y="718.5" class="col-pk">activity_id</text>
+      <rect x="1590.0" y="708.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="718.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="718.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="726.0" x2="1620" y2="726.0" stroke="#F1F5F9" stroke-width="1"/>
+      <rect x="1300.0" y="730.0" width="19.7" height="14.0" rx="3.5" fill="#FEF3C7"/><text x="1309.8" y="740.0" text-anchor="middle" class="badge" fill="#B45309">PK</text>
+      <rect x="1322.7" y="730.0" width="19.7" height="14.0" rx="3.5" fill="#DBEAFE"/><text x="1332.5" y="740.0" text-anchor="middle" class="badge" fill="#1D4ED8">FK</text>
+      <text x="1347.4" y="740.5" class="col-pk">user_id</text>
+      <rect x="1590.0" y="730.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="740.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="740.5" text-anchor="end" class="col-type">int</text>
+      <line x1="1290" y1="748.0" x2="1620" y2="748.0" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="1326.0" y="762.5" class="col-name">created_at</text>
+      <rect x="1590.0" y="752.0" width="19.7" height="14.0" rx="3.5" fill="#E2E8F0"/><text x="1599.8" y="762.0" text-anchor="middle" class="badge" fill="#475569">NN</text>
+      <text x="1584.0" y="762.5" text-anchor="end" class="col-type">timestamptz</text>
+      <rect x="1290" y="776" width="330" height="22" fill="#F8FAFC"/>
+      <line x1="1290" y1="776" x2="1620" y2="776" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="1300" y="790.5" class="footer">PK (activity_id, user_id)</text>
+    </g>
+    <rect x="1290" y="670" width="330" height="128" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+</svg>

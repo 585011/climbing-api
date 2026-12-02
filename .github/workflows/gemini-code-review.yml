@@ -1,0 +1,44 @@
+name: Gemini Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.event.pull_request.number }}"
+  cancel-in-progress: true
+
+jobs:
+  gemini-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gemini Code Review
+        id: gemini-review
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: 'gemini-3.5-flash-lite'
+          settings: |
+            {
+              "maxSessionTurns": 15
+            }
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+            Read GEMINI.md and CONTEXT.md for project conventions, domain rules, and visibility/security invariants.
+            Inspect the PR metadata with `gh pr view ${{ github.event.pull_request.number }}` and the code diff with `git diff origin/${{ github.base_ref }}...HEAD -- . ':!*.svg' ':!*.png'` (skip generated diagram blobs).
+            Focus on real bugs, SQL/migration issues, authorization/visibility edge cases, and contract regressions—skip minor style nitpicks.
+            Post a concise summary review comment on the PR using `gh pr comment ${{ github.event.pull_request.number }} --body "..."`.
