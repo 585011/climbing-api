@@ -115,6 +115,8 @@ PostgreSQL
 
 ## Domain model
 
+![Climbing API relational data model](docs/climbing-api-relations.svg)
+
 ```
 climbing_areas (type: crag | gym)
     └── walls          (FK: area_id → climbing_areas.id, CASCADE)
