@@ -39,17 +39,13 @@ jobs:
         id: gemini
         uses: google-github-actions/run-gemini-cli@v0
         env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EVENT_NAME: ${{ github.event_name }}
-          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
           COMMENT_BODY: ${{ github.event.comment.body || github.event.review.body || github.event.issue.body }}
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
-            You were mentioned in GitHub event "$EVENT_NAME" on #${ISSUE_NUMBER} in ${{ github.repository }}.
+            You were mentioned in GitHub event "${{ github.event_name }}" on #${{ github.event.issue.number || github.event.pull_request.number }} in ${{ github.repository }}.
             Read GEMINI.md and CONTEXT.md for repository conventions.
-            Use the `gh` CLI to inspect the issue or pull request context (including comments/diff if relevant),
-            carry out the request in the mention below, and post a concise reply back on #${ISSUE_NUMBER} using `gh issue comment` or `gh pr comment`.
-
-            Mention content:
-            $COMMENT_BODY
+            Use the `gh` CLI to inspect #${{ github.event.issue.number || github.event.pull_request.number }} (including comments/diff if relevant) and check the `COMMENT_BODY` environment variable for the triggering mention.
+            Carry out the request and post a concise reply back on #${{ github.event.issue.number || github.event.pull_request.number }} using `gh issue comment` or `gh pr comment`.
