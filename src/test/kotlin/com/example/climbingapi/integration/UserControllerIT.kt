@@ -1,16 +1,37 @@
 package com.example.climbingapi.integration
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.context.annotation.Import
+import org.springframework.http.HttpMethod
 import org.springframework.http.MediaType
+import org.springframework.mock.web.MockMultipartFile
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.header
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
+import javax.imageio.ImageIO
 
+@Import(WallPhotoSubmissionIT.InMemoryStorageConfig::class)
 class UserControllerIT : IntegrationTestBase() {
+
+    @Autowired
+    lateinit var storage: WallPhotoSubmissionIT.InMemoryStorage
+
+    @BeforeEach
+    fun clearStorage() {
+        storage.objects.clear()
+    }
 
     private val baseUrl = "/api/users"
     private val meUrl = "$baseUrl/me"
@@ -251,6 +272,73 @@ class UserControllerIT : IntegrationTestBase() {
 
         mockMvc.perform(delete("$baseUrl/$userId").with(testJwt()))
             .andExpect(status().isNoContent)
+    }
+
+    @Test
+    fun `DELETE user removes tick photos and pending photo submissions from storage but keeps approved wall images`() {
+        val userId = extractId(postJson(meUrl, validUser))
+        val gymId = extractId(postJson("/api/climbing-areas", """{"name":"Gym","type":"gym"}"""))
+        val gymWallId = extractId(postJson("/api/walls", """{"areaId":$gymId,"name":"Sector"}"""))
+        val cragId = extractId(postJson("/api/climbing-areas", """{"name":"Crag","type":"crag"}"""))
+        val pendingWallId = extractId(postJson("/api/walls", """{"areaId":$cragId,"name":"Pending Wall"}"""))
+        val approvedWallId = extractId(postJson("/api/walls", """{"areaId":$cragId,"name":"Approved Wall"}"""))
+
+        val tickId = extractId(postJson(
+            "/api/users/$userId/ticks",
+            """{"newRoute":{"wallId":$gymWallId,"grade":"6B","style":"boulder"}}"""
+        ))
+        val jpegBytes = ByteArrayOutputStream().also {
+            ImageIO.write(BufferedImage(64, 48, BufferedImage.TYPE_INT_RGB), "jpg", it)
+        }.toByteArray()
+
+        // 1. Gym tick photo
+        mockMvc.perform(
+            multipart(HttpMethod.PUT, "/api/users/$userId/ticks/$tickId/photo")
+                .file(MockMultipartFile("image", "tick.jpg", "image/jpeg", jpegBytes))
+                .with(testJwt())
+        ).andExpect(status().isOk)
+
+        // 2. Pending crag wall photo submission
+        mockMvc.perform(
+            multipart(HttpMethod.POST, "/api/walls/$pendingWallId/photo-submissions")
+                .file(MockMultipartFile("image", "pending.jpg", "image/jpeg", jpegBytes))
+                .param("rightsConfirmed", "true")
+                .with(testJwt())
+        ).andExpect(status().isCreated)
+
+        // 3. Approved crag wall photo submission (copied onto walls.*_key)
+        val approvedSubmissionId = extractId(
+            mockMvc.perform(
+                multipart(HttpMethod.POST, "/api/walls/$approvedWallId/photo-submissions")
+                    .file(MockMultipartFile("image", "approved.jpg", "image/jpeg", jpegBytes))
+                    .param("rightsConfirmed", "true")
+                    .with(testJwt())
+            ).andExpect(status().isCreated).andReturn().response.contentAsString
+        )
+        mockMvc.perform(post("/api/photo-submissions/$approvedSubmissionId/approve").with(adminJwt()))
+            .andExpect(status().isOk)
+
+        val tickKey = jdbcTemplate.queryForObject(
+            "SELECT photo_key FROM user_route_ticks WHERE id = ?", String::class.java, tickId
+        )!!
+        val pendingKey = jdbcTemplate.queryForObject(
+            "SELECT photo_key FROM wall_photo_submissions WHERE wall_id = ?", String::class.java, pendingWallId
+        )!!
+        val wallKeys = jdbcTemplate.queryForMap(
+            "SELECT image_key, optimized_key, thumbnail_key FROM walls WHERE id = ?", approvedWallId
+        ).values.map { it as String }
+
+        assertTrue(storage.objects.containsKey(tickKey))
+        assertTrue(storage.objects.containsKey(pendingKey))
+        assertEquals(3, wallKeys.size)
+        assertTrue(wallKeys.all { storage.objects.containsKey(it) })
+
+        mockMvc.perform(delete("$baseUrl/$userId").with(testJwt()))
+            .andExpect(status().isNoContent)
+
+        assertFalse(storage.objects.containsKey(tickKey))
+        assertFalse(storage.objects.containsKey(pendingKey))
+        assertTrue(wallKeys.all { storage.objects.containsKey(it) })
     }
 
     @Test

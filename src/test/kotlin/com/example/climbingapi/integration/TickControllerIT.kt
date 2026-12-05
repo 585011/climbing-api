@@ -195,13 +195,43 @@ class TickControllerIT : IntegrationTestBase() {
     }
 
     @Test
-    fun `POST tick with script in personalNote returns 400`() {
+    fun `POST tick with control character in personalNote returns 400`() {
         mockMvc.perform(
             post(ticksUrl()).with(testJwt()).contentType(MediaType.APPLICATION_JSON)
-                .content("""{"routeId":$routeId,"personalNote":"<script>alert(1)</script>"}""")
+                .content("""{"routeId":$routeId,"personalNote":"bad\u0000note"}""")
         )
             .andExpect(status().isBadRequest)
             .andExpect(jsonPath("$.errorCode").value("VALIDATION_ERROR"))
+    }
+
+    @Test
+    fun `POST tick with personalNote of 500 chars succeeds and persists full note`() {
+        val maxNote = "a".repeat(500)
+        val json = mockMvc.perform(
+            post(ticksUrl()).with(testJwt()).contentType(MediaType.APPLICATION_JSON)
+                .content("""{"routeId":$routeId,"personalNote":"$maxNote"}""")
+        )
+            .andExpect(status().isCreated)
+            .andExpect(jsonPath("$.personalNote").value(maxNote))
+            .andReturn().response.contentAsString
+        val tickId = extractId(json)
+
+        mockMvc.perform(get("${ticksUrl()}/$tickId").with(testJwt()))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.personalNote").value(maxNote))
+    }
+
+    @Test
+    fun `PUT tick with personalNote of 500 chars succeeds and persists full note`() {
+        postJson(ticksUrl(), """{"routeId":$routeId}""")
+        val maxNote = "b".repeat(500)
+
+        mockMvc.perform(
+            put("${ticksUrl()}/1").with(testJwt()).contentType(MediaType.APPLICATION_JSON)
+                .content("""{"personalNote":"$maxNote"}""")
+        )
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.personalNote").value(maxNote))
     }
 
     @Test
@@ -216,15 +246,78 @@ class TickControllerIT : IntegrationTestBase() {
     }
 
     @Test
-    fun `PUT tick with script in personalNote returns 400`() {
+    fun `PUT tick with personalNote over 500 chars returns 400`() {
+        postJson(ticksUrl(), """{"routeId":$routeId}""")
+        val longNote = "a".repeat(501)
+
+        mockMvc.perform(
+            put("${ticksUrl()}/1").with(testJwt()).contentType(MediaType.APPLICATION_JSON)
+                .content("""{"personalNote":"$longNote"}""")
+        )
+            .andExpect(status().isBadRequest)
+            .andExpect(jsonPath("$.errorCode").value("VALIDATION_ERROR"))
+    }
+
+    @Test
+    fun `PUT tick with control character in personalNote returns 400`() {
         postJson(ticksUrl(), """{"routeId":$routeId}""")
 
         mockMvc.perform(
             put("${ticksUrl()}/1").with(testJwt()).contentType(MediaType.APPLICATION_JSON)
-                .content("""{"personalNote":"<img src=x onerror=alert(1)>"}""")
+                .content("""{"personalNote":"bad\u0007note"}""")
         )
             .andExpect(status().isBadRequest)
             .andExpect(jsonPath("$.errorCode").value("VALIDATION_ERROR"))
+    }
+
+    @Test
+    fun `POST and PUT tick accept smart punctuation, grades, symbols, and emojis in personalNote`() {
+        val note = "Don’t miss the “crux” on ÆØÅæøå: 6+/7- (6b+) left/right & 20° 🧗‍♂️🔥\nLine 2"
+        val body = objectMapper.writeValueAsString(mapOf("routeId" to routeId, "personalNote" to note))
+        val json = mockMvc.perform(
+            post(ticksUrl()).with(testJwt()).contentType(MediaType.APPLICATION_JSON).content(body)
+        )
+            .andExpect(status().isCreated)
+            .andExpect(jsonPath("$.personalNote").value(note))
+            .andReturn().response.contentAsString
+        val tickId = extractId(json)
+
+        val updatedNote = "“Sent” it! 7a/7a+ — don’t skip clip #3; feels 15° overhang 💪"
+        val updateBody = objectMapper.writeValueAsString(mapOf("personalNote" to updatedNote))
+        mockMvc.perform(
+            put("${ticksUrl()}/$tickId").with(testJwt()).contentType(MediaType.APPLICATION_JSON).content(updateBody)
+        )
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.personalNote").value(updatedNote))
+    }
+
+    @Test
+    fun `POST and PUT tick accept top-rope style and expose it in feed and activity`() {
+        val json = mockMvc.perform(
+            post(ticksUrl()).with(testJwt()).contentType(MediaType.APPLICATION_JSON)
+                .content("""{"routeId":$routeId,"style":"Top-Rope"}""")
+        )
+            .andExpect(status().isCreated)
+            .andExpect(jsonPath("$.style").value("top-rope"))
+            .andReturn().response.contentAsString
+        val tickId = extractId(json)
+        val activityId = objectMapper.readTree(json).get("activityId").asInt()
+
+        mockMvc.perform(get("/api/feed").with(testJwt()))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.data[0].id").value(activityId))
+            .andExpect(jsonPath("$.data[0].ticks[0].style").value("top-rope"))
+
+        mockMvc.perform(get("/api/activities/$activityId").with(testJwt()))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.ticks[0].style").value("top-rope"))
+
+        mockMvc.perform(
+            put("${ticksUrl()}/$tickId").with(testJwt()).contentType(MediaType.APPLICATION_JSON)
+                .content("""{"style":"top-rope","rating":4}""")
+        )
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.style").value("top-rope"))
     }
 
     @Test

@@ -6,12 +6,18 @@ import com.example.climbingapi.dto.UpdateUserRequest
 import com.example.climbingapi.exception.ForbiddenException
 import com.example.climbingapi.exception.NotFoundException
 import com.example.climbingapi.model.User
+import com.example.climbingapi.repository.TickRepository
 import com.example.climbingapi.repository.UserRepository
+import com.example.climbingapi.repository.WallPhotoSubmissionRepository
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 
 @Service
 class UserService(
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val tickRepository: TickRepository,
+    private val wallPhotoSubmissionRepository: WallPhotoSubmissionRepository,
+    private val storageService: StorageService
 ) {
 
     /**
@@ -72,7 +78,11 @@ class UserService(
         return userRepository.updateShareActivity(id, shareActivity) ?: throw NotFoundException("User not found: $id")
     }
 
+    @Transactional
     fun delete(id: Int) {
+        val photoKeys = tickRepository.findPhotoKeysByUserId(id) +
+            wallPhotoSubmissionRepository.findPendingPhotoKeysByUserId(id)
         if (!userRepository.deleteById(id)) throw NotFoundException("User not found: $id")
+        photoKeys.forEach { storageService.delete(it) }
     }
 }

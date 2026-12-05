@@ -5,7 +5,10 @@ import com.example.climbingapi.dto.UpdateUserRequest
 import com.example.climbingapi.exception.ForbiddenException
 import com.example.climbingapi.exception.NotFoundException
 import com.example.climbingapi.model.User
+import com.example.climbingapi.repository.TickRepository
 import com.example.climbingapi.repository.UserRepository
+import com.example.climbingapi.repository.WallPhotoSubmissionRepository
+import com.example.climbingapi.service.StorageService
 import com.example.climbingapi.service.UserService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
@@ -14,6 +17,8 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoInteractions
+import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when`
 import org.mockito.junit.jupiter.MockitoExtension
 import java.time.OffsetDateTime
@@ -23,6 +28,15 @@ class UserServiceTest {
 
     @Mock
     lateinit var userRepository: UserRepository
+
+    @Mock
+    lateinit var tickRepository: TickRepository
+
+    @Mock
+    lateinit var wallPhotoSubmissionRepository: WallPhotoSubmissionRepository
+
+    @Mock
+    lateinit var storageService: StorageService
 
     @InjectMocks
     lateinit var userService: UserService
@@ -96,15 +110,36 @@ class UserServiceTest {
 
     @Test
     fun `delete throws NotFoundException when user not found`() {
+        `when`(tickRepository.findPhotoKeysByUserId(99)).thenReturn(emptyList())
+        `when`(wallPhotoSubmissionRepository.findPendingPhotoKeysByUserId(99)).thenReturn(emptyList())
         `when`(userRepository.deleteById(99)).thenReturn(false)
         assertThrows(NotFoundException::class.java) { userService.delete(99) }
+        verifyNoInteractions(storageService)
     }
 
     @Test
     fun `delete succeeds when user exists`() {
+        `when`(tickRepository.findPhotoKeysByUserId(1)).thenReturn(emptyList())
+        `when`(wallPhotoSubmissionRepository.findPendingPhotoKeysByUserId(1)).thenReturn(emptyList())
         `when`(userRepository.deleteById(1)).thenReturn(true)
         userService.delete(1)
         verify(userRepository).deleteById(1)
+        verifyNoInteractions(storageService)
+    }
+
+    @Test
+    fun `delete removes tick photos and pending photo submissions from storage`() {
+        `when`(tickRepository.findPhotoKeysByUserId(1)).thenReturn(listOf("ticks/a.jpg", "ticks/b.jpg"))
+        `when`(wallPhotoSubmissionRepository.findPendingPhotoKeysByUserId(1)).thenReturn(listOf("submissions/c.jpg"))
+        `when`(userRepository.deleteById(1)).thenReturn(true)
+
+        userService.delete(1)
+
+        verify(userRepository).deleteById(1)
+        verify(storageService).delete("ticks/a.jpg")
+        verify(storageService).delete("ticks/b.jpg")
+        verify(storageService).delete("submissions/c.jpg")
+        verifyNoMoreInteractions(storageService)
     }
 
     @Test

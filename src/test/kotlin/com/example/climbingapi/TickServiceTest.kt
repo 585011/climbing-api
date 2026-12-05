@@ -119,6 +119,20 @@ class TickServiceTest {
     }
 
     @Test
+    fun `create normalizes top-rope style to lowercase`() {
+        val request = CreateTickRequest(routeId = 1, style = "Top-Rope", rating = null, personalNote = null)
+        val expected = sampleTick.copy(style = "top-rope")
+        `when`(userRepository.getById(1)).thenReturn(sampleUser)
+        `when`(routeRepository.getById(1)).thenReturn(sampleRoute)
+        `when`(tickRepository.create(UserRoute(null, 1, 1, null, "top-rope", null, null))).thenReturn(expected)
+        val linked = stubSession(expected)
+
+        val result = tickService.create(1, request)
+
+        assertEquals(linked, result)
+    }
+
+    @Test
     fun `create throws NotFoundException when route missing`() {
         val request = CreateTickRequest(routeId = 99, style = null, rating = null, personalNote = null)
         `when`(userRepository.getById(1)).thenReturn(sampleUser)
@@ -134,6 +148,19 @@ class TickServiceTest {
         `when`(userRepository.getById(1)).thenReturn(sampleUser)
         `when`(tickRepository.getById(1)).thenReturn(sampleTick)
         `when`(tickRepository.update(1, sampleTick.copy(style = "redpoint", rating = 5, personalNote = "Nailed the crux"))).thenReturn(updated)
+
+        val result = tickService.update(1, 1, request)
+
+        assertEquals(updated, result)
+    }
+
+    @Test
+    fun `update normalizes top-rope style to lowercase`() {
+        val request = UpdateTickRequest(style = "Top-Rope", rating = null, personalNote = null)
+        val updated = sampleTick.copy(style = "top-rope", rating = null, personalNote = null)
+        `when`(userRepository.getById(1)).thenReturn(sampleUser)
+        `when`(tickRepository.getById(1)).thenReturn(sampleTick)
+        `when`(tickRepository.update(1, sampleTick.copy(style = "top-rope", rating = null, personalNote = null))).thenReturn(updated)
 
         val result = tickService.update(1, 1, request)
 

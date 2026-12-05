@@ -85,6 +85,12 @@ class WallPhotoSubmissionRepository(
         return findById(id)
     }
 
+    fun findPendingPhotoKeysByUserId(userId: Int): List<String> =
+        jdbcTemplate.queryForList(
+            "SELECT photo_key FROM wall_photo_submissions WHERE user_id = ? AND status = 'pending' AND photo_key IS NOT NULL",
+            String::class.java, userId
+        )
+
     fun deleteById(id: Int): Boolean =
         jdbcTemplate.update("DELETE FROM wall_photo_submissions WHERE id = ?", id) == 1
 

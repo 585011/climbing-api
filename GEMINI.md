@@ -133,7 +133,7 @@ Kotlin + Spring Boot 3.5 REST API backed by **PostgreSQL 16**. Uses **Spring Dat
 | GET | `/api/users/me/followers` | `PagedResponse<PublicUserResponse>`, newest first |
 | DELETE | `/api/users/me/followers/{userId}` | Remove a Follower = Block them; also deletes their Kudos on your Sessions; 204, idempotent. The block is saved even if they don't follow you right now; 400 if yourself; 404 if user not found or caller not registered |
 | PUT | `/api/users/{id}` | Full replace; 403 if not owner; 404 if not found |
-| DELETE | `/api/users/{id}` | 204; 403 if not owner; 404 if not found |
+| DELETE | `/api/users/{id}` | 204; 403 if not owner; 404 if not found. Also deletes the user's tick photos and pending photo submission objects |
 | GET | `/api/users/{userId}/ticks` | List user's ticked routes; supports `?page=0&size=20` and `?areaType=crag\|gym`; 403 if not owner; 404 if user not found |
 | POST | `/api/users/{userId}/ticks` | Returns 201; 403 if not owner; validates user + route exist. Body takes exactly one of `routeId` or `newRoute {wallId, grade, style, holdColor?, name?, gradeBand?}` (gym walls only, 400 otherwise), and an optional `tickedAt` (default now; a future time is taken as now) for ticks logged offline |
 | GET | `/api/users/{userId}/ticks/{tickId}` | 403 if not owner; 404 if user or tick not found |
@@ -199,6 +199,7 @@ Flyway migrations live in `src/main/resources/db/migration/`. New migrations mus
 | `V12__kudos.sql` | `kudos (activity_id, user_id, created_at)`; PK on the pair, CASCADE from `activities` and `users` |
 | `V13__follow_blocks.sql` | `follows.status` (`active`\|`blocked`, default `active`); a Block is a row from the blocked climber to the blocker with `status = 'blocked'` |
 | `V14__wall_photo_submissions.sql` | `wall_photo_submissions` (pending\|approved\|rejected, `rights_confirmed_at`, one pending per climber per wall); `walls.image_credit` |
+| `V15__widen_personal_note.sql` | Widen `user_route_ticks.personal_note` to `TEXT` (matches 500-char DTO limit) |
 
 ## Wall images
 
@@ -213,7 +214,7 @@ implementation, wired in `config/StorageConfig.kt` from `config/R2Properties.kt`
 `ticks/` key prefix (`StorageService.upload(…, prefix)`; wall keys stay under `walls/`). `TickService.replacePhoto`
 keeps only the resized JPEG from `ImageVariantService` — no original or thumbnail — so stored photos stay small
 even if a client skips its own compression. `user_route_ticks.photo_key` holds the key; `TickResponse.photoUrl` is
-the presigned URL. Deleting a tick deletes its photo object; cascade deletes (user/route/wall) do not.
+the presigned URL. Deleting a tick or its user deletes its photo object; cascade deletes (route/wall) do not.
 
 **Photo Submissions** (`WallPhotoSubmissionService`, crag walls only): any climber can send in a picture of a crag wall, and
 an admin approves or rejects it. The climber must send `rightsConfirmed=true` (they took it and it may be shown with their name);
@@ -222,7 +223,7 @@ reaches storage; WebP is refused because `ImageVariantService` can't re-encode i
 `WallResponse`. Approving copies it into the wall's three keys through `WallService.replaceImageFromSubmission` and sets
 `walls.image_credit` to the climber's display name (`WallResponse.imageCredit`); an admin's own upload or delete clears the credit.
 Approved and rejected rows keep their consent record with `photo_key = NULL`. Review locks the row (`FOR UPDATE OF s`), so a photo
-can't be reviewed twice. Cascade deletes (wall, user) leave the object behind, like tick photos.
+can't be reviewed twice. Deleting a user deletes their pending submission objects (approved wall images stay on the wall); wall cascade deletes leave the object behind, like tick photos.
 
 ## Climbing gyms
 

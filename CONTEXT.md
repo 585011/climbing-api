@@ -31,7 +31,7 @@ _Avoid_: Upload, suggestion, user photo (a Tick's photo is something else)
 ## Climbing activity
 
 **Tick**:
-A climber's record of having climbed a Route, with how they climbed it (onsight, flash, redpoint, free solo). A climber can tick each Route at most once.
+A climber's record of having climbed a Route, with how they climbed it (onsight, flash, redpoint, top-rope, free solo). A climber can tick each Route at most once.
 _Avoid_: Ascent, log entry, user route
 
 **Personal Note**:
