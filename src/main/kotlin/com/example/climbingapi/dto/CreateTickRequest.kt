@@ -12,9 +12,9 @@ data class CreateTickRequest(
     @field:Min(1) val routeId: Int?,
 
     @field:Pattern(
-        regexp = "^(onsight|flash|redpoint|free solo)$",
+        regexp = "^(onsight|flash|redpoint|top-rope|free solo)$",
         flags = [Pattern.Flag.CASE_INSENSITIVE],
-        message = "style must be one of: onsight, flash, redpoint, free solo."
+        message = "style must be one of: onsight, flash, redpoint, top-rope, free solo."
     )
     val style: String?,
 
@@ -22,8 +22,8 @@ data class CreateTickRequest(
 
     @field:Size(max = 500, message = "personalNote must be at most 500 characters.")
     @field:Pattern(
-        regexp = "^[\\p{L}\\p{N}_\\s'.,!?()\\-]*$",
-        message = "personalNote contains invalid characters."
+        regexp = "^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]*$",
+        message = "personalNote contains invalid control characters."
     )
     val personalNote: String?,
 

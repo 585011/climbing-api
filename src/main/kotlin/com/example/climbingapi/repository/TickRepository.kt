@@ -106,6 +106,13 @@ class TickRepository(
         return jdbcTemplate.query(sql, tickRowMapper, activityId, id).firstOrNull()
     }
 
+    fun findPhotoKeysByUserId(userId: Int): List<String> {
+        return jdbcTemplate.queryForList(
+            "SELECT photo_key FROM user_route_ticks WHERE user_id = ? AND photo_key IS NOT NULL",
+            String::class.java, userId
+        )
+    }
+
     fun deleteById(id: Int): Boolean {
         return jdbcTemplate.update("DELETE FROM user_route_ticks WHERE id = ?", id) == 1
     }
